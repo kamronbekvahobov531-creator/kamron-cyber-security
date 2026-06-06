@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raqamli Dunyo Detektivlari: 1-Dars | Kiberxavfsizlik Olamiga Ilk Qadam</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Orbitron for futuristic headers, Rajdhani for high-tech content, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#05070f',
+                            panel: 'rgba(15, 22, 42, 0.75)',
+                            neonGreen: '#00ffcc',
+                            neonGreenDim: 'rgba(0, 255, 204, 0.25)',
+                            neonPink: '#ff0055',
+                            neonPinkDim: 'rgba(255, 0, 85, 0.25)',
+                            neonCyan: '#00f5ff',
+                            neonYellow: '#ffb700',
+                            border: 'rgba(0, 255, 204, 0.15)',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-green': '0 0 15px rgba(0, 255, 204, 0.4)',
+                        'neon-green-inset': 'inset 0 0 15px rgba(0, 255, 204, 0.2)',
+                        'neon-pink': '0 0 15px rgba(255, 0, 85, 0.4)',
+                        'neon-cyan': '0 0 15px rgba(0, 245, 255, 0.4)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'scan': 'scan 6s linear infinite',
+                        'flicker': 'flicker 1.5s infinite alternate',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        /* Custom scrollbar matching cyberpunk theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00ffcc;
+        }
+
+        /* Floating elements animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* High-tech scanning line effect */
+        @keyframes scan {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+        .scan-line::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #00ffcc, transparent);
+            left: 0;
+            z-index: 10;
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Cyberpunk Glitch Text Effect */
+        .glitch-text {
+            position: relative;
+            text-shadow: 0.05em 0 0 #ff0055, -0.025em -0.05em 0 #00f5ff, 0.025em 0.05em 0 #ffb700;
+            animation: glitch 1.5s infinite;
+        }
+        @keyframes glitch {
+            0% {
+                text-shadow: 0.05em 0 0 #ff0055, -0.025em -0.05em 0 #00f5ff, 0.025em 0.05em 0 #ffb700;
+            }
+            14% {
+                text-shadow: 0.05em 0 0 #ff0055, -0.025em -0.05em 0 #00f5ff, 0.025em 0.05em 0 #ffb700;
+            }
+            15% {
+                text-shadow: -0.05em -0.025em 0 #ff0055, 0.025em 0.025em 0 #00f5ff, -0.05em -0.05em 0 #ffb700;
+            }
+            49% {
+                text-shadow: -0.05em -0.025em 0 #ff0055, 0.025em 0.025em 0 #00f5ff, -0.05em -0.05em 0 #ffb700;
+            }
+            50% {
+                text-shadow: 0.025em 0.05em 0 #ff0055, -0.05em -0.025em 0 #00f5ff, 0.025em -0.05em 0 #ffb700;
+            }
+            99% {
+                text-shadow: 0.025em 0.05em 0 #ff0055, -0.05em -0.025em 0 #00f5ff, 0.025em -0.05em 0 #ffb700;
+            }
+            100% {
+                text-shadow: -0.025em 0 0 #ff0055, -0.025em -0.025em 0 #00f5ff, -0.025em -0.05em 0 #ffb700;
+            }
+        }
+
+        /* Glow effects for text and borders */
+        .neon-text-green {
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.8), 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+        .neon-text-pink {
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.8), 0 0 20px rgba(255, 0, 85, 0.3);
+        }
+        .neon-border-green {
+            border-color: #00ffcc;
+            box-shadow: 0 0 12px rgba(0, 255, 204, 0.3);
+        }
+        .neon-border-pink {
+            border-color: #ff0055;
+            box-shadow: 0 0 12px rgba(255, 0, 85, 0.3);
+        }
+
+        /* 3D Flip Card Styles */
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Glowing dots animation */
+        @keyframes blink {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        .blink-dot {
+            animation: blink 1.5s infinite;
+        }
+
+        /* Hacker combat grid line connecting utility */
+        .laser-line {
+            stroke: #00ffcc;
+            stroke-width: 3;
+            stroke-dasharray: 8 4;
+            animation: dash 1s linear infinite;
+        }
+        .laser-line-error {
+            stroke: #ff0055;
+            stroke-width: 3;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 font-inter min-h-screen relative overflow-x-hidden">
+
+    <!-- Matrix Code Rain Backdrop Canvas -->
+    <canvas id="matrix-canvas" class="fixed top-0 left-0 w-full h-full -z-20 opacity-35 pointer-events-none"></canvas>
+    
+    <!-- Cyberpunk grid overlays -->
+    <div class="fixed inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#03050a_95%)] -z-10 pointer-events-none"></div>
+
+    <!-- PROGRESS HEADER (TOP BAR) -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-slate-950/80 backdrop-blur-md border-b border-cyber-neonGreenDim">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-3 md:gap-0">
+            <!-- Title & Status -->
+            <div class="flex items-center gap-3">
+                <div class="w-3 h-3 bg-cyber-neonGreen rounded-full shadow-neon-green blink-dot"></div>
+                <span class="font-orbitron tracking-widest text-xs md:text-sm text-cyber-neonGreen font-semibold uppercase">SYSTEM STATUS: DETECTIVE ON DUTY</span>
+            </div>
+
+            <!-- Steps navigation tracker -->
+            <div class="hidden lg:flex items-center gap-1 font-rajdhani text-sm uppercase">
+                <a href="#hero" id="nav-hero" class="px-3 py-1 border-b-2 border-cyber-neonGreen text-cyber-neonGreen transition-all font-bold">Intro</a>
+                <span class="text-slate-600 font-mono">/</span>
+                <a href="#step1" id="nav-step1" class="px-3 py-1 border-b-2 border-transparent text-slate-400 hover:text-cyber-neonGreen transition-all">Step 1: Muz Eritish</a>
+                <span class="text-slate-600 font-mono">/</span>
+                <a href="#step2" id="nav-step2" class="px-3 py-1 border-b-2 border-transparent text-slate-400 hover:text-cyber-neonGreen transition-all">Step 2: Keyslar</a>
+                <span class="text-slate-600 font-mono">/</span>
+                <a href="#step3" id="nav-step3" class="px-3 py-1 border-b-2 border-transparent text-slate-400 hover:text-cyber-neonGreen transition-all">Step 3: Haker vs Himoyachi</a>
+                <span class="text-slate-600 font-mono">/</span>
+                <a href="#homework" id="nav-homework" class="px-3 py-1 border-b-2 border-transparent text-slate-400 hover:text-cyber-neonGreen transition-all">Vazifa</a>
+            </div>
+
+            <!-- Sound & Timer Controls -->
+            <div class="flex items-center gap-4">
+                <!-- Class Countdown Timer -->
+                <div class="flex items-center gap-2 bg-slate-900 border border-slate-700/60 rounded px-2.5 py-1 font-mono text-xs md:text-sm">
+                    <span class="text-slate-400"><i class="fa-solid fa-hourglass-half text-cyber-neonYellow"></i> Timer:</span>
+                    <span id="timer-display" class="text-cyber-neonYellow font-semibold w-12 text-center">45:00</span>
+                    <button id="btn-timer-play" onclick="toggleTimer()" class="text-cyber-neonGreen hover:text-white px-1 transition" title="Start/Pause"><i class="fa-solid fa-play"></i></button>
+                    <button id="btn-timer-reset" onclick="resetTimer()" class="text-rose-400 hover:text-white px-1 transition" title="Reset"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+
+                <!-- Mute toggle -->
+                <button id="btn-sound" onclick="toggleMute()" class="w-8 h-8 rounded-full border border-cyber-neonGreen/30 hover:border-cyber-neonGreen text-cyber-neonGreen flex items-center justify-center transition-all bg-slate-900 shadow-neon-green-inset" title="Mute/Unmute audio">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Interactive Progress bar showing overall scrolling progression -->
+        <div class="w-full bg-slate-900 h-1 relative overflow-hidden">
+            <div id="progress-indicator" class="h-full bg-gradient-to-r from-emerald-500 to-cyber-neonGreen transition-all duration-300 w-0" style="box-shadow: 0 0 10px #00ffcc;"></div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO SECTION -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center relative px-4 pt-16 scan-line overflow-hidden">
+        <!-- Dashboard cyber circle decoration behind hero text -->
+        <div class="absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] border border-cyber-neonGreen/10 rounded-full -z-10 animate-pulse-slow flex items-center justify-center pointer-events-none">
+            <div class="w-[85%] h-[85%] border border-dashed border-cyber-neonGreen/5 rounded-full flex items-center justify-center">
+                <div class="w-[70%] h-[70%] border border-cyber-neonCyan/10 rounded-full animate-spin" style="animation-duration: 20s;"></div>
+            </div>
+        </div>
+
+        <div class="max-w-4xl text-center z-10 px-2 mt-6">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyber-neonGreenDim border border-cyber-neonGreen text-cyber-neonGreen text-xs font-semibold uppercase tracking-widest mb-6 animate-float shadow-neon-green-inset">
+                <i class="fa-solid fa-shield-halved"></i> Kiberxavfsizlik Detektivligi Akademiyasi
+            </div>
+
+            <!-- Title Uzbek -->
+            <h1 class="font-orbitron font-extrabold text-3xl sm:text-5xl md:text-7xl leading-tight mb-6 uppercase">
+                <span class="block text-slate-100 font-bold mb-1">Raqamli Dunyo</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyber-neonGreen via-cyber-neonCyan to-cyber-neonGreen neon-text-green glitch-text" data-text="DETEKTIVLARI: 1-DARS">DETEKTIVLARI: 1-DARS</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="font-rajdhani text-lg sm:text-2xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-semibold">
+                Kiberxavfsizlik olamiga ilk qadam va o'quvchilar bilan qiziqarli tanishuv darsi. Kompyuter olamidagi sirlar va himoya tizimlari bilan tanishing!
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                <!-- Glowing Main Button -->
+                <button onclick="startLesson()" class="group relative px-8 py-4 font-orbitron font-bold text-cyber-dark bg-cyber-neonGreen rounded-lg shadow-neon-green hover:shadow-cyan-400/50 hover:bg-cyber-neonCyan transition-all duration-300 active:scale-95 overflow-hidden">
+                    <span class="absolute right-0 top-0 h-full w-4 translate-x-12 transform bg-white opacity-25 skew-x-12 transition-all duration-1000 group-hover:-translate-x-96"></span>
+                    <i class="fa-solid fa-terminal mr-2"></i> DARSNI BOSHLASH
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll down indicator -->
+        <div class="absolute bottom-10 flex flex-col items-center justify-center text-slate-500 hover:text-cyber-neonGreen transition cursor-pointer" onclick="scrollToId('step1')">
+            <span class="font-rajdhani text-xs uppercase tracking-widest mb-2 font-bold">Pastga tushish</span>
+            <i class="fa-solid fa-chevron-down animate-bounce text-sm"></i>
+        </div>
+    </section>
+
+    <!-- SECTION 2: 1-BOSQICH: MUZNI ERITISH (Tanishuv o'yini) -->
+    <section id="step1" class="min-h-screen py-24 px-4 flex flex-col justify-center items-center border-t border-slate-900/60 bg-cyber-dark/45">
+        <div class="max-w-6xl w-full mx-auto relative">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-mono text-cyber-neonGreen text-sm font-bold tracking-wider block uppercase">// BOSQICH: 01 // 15 DAQIQA</span>
+                    <h2 class="font-orbitron text-3xl sm:text-4xl text-slate-100 font-bold uppercase mt-1">
+                        <i class="fa-solid fa-fire-burner text-rose-500 mr-2 shadow-neon-pink"></i> Step 1: Muzni Eritish (Tanishuv)
+                    </h2>
+                </div>
+                <div class="font-rajdhani text-slate-400 bg-slate-900 border border-slate-800 rounded px-4 py-2 text-right">
+                    <span class="block text-xs uppercase text-slate-500 font-bold">Dars Maqsadi:</span>
+                    <span class="text-sm font-semibold text-cyber-neonCyan">O'quvchilarda qiziqish uyg'otish va fikrini bilish</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Teacher Instructions Box (Left - Glassmorphic Cyber HUD) -->
+                <div class="lg:col-span-5 bg-[#0e162d]/70 backdrop-blur-md border border-cyber-border rounded-xl p-6 relative overflow-hidden flex flex-col justify-between" style="box-shadow: 0 0 20px rgba(0, 255, 204, 0.05);">
+                    <div class="absolute -right-16 -top-16 w-36 h-36 bg-cyber-neonGreenDim rounded-full blur-3xl opacity-20"></div>
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-cyber-neonGreen/20 pb-3 mb-4">
+                            <i class="fa-solid fa-chalkboard-user text-cyber-neonGreen text-xl"></i>
+                            <span class="font-orbitron text-sm font-semibold text-cyber-neonGreen uppercase tracking-widest">O'qituvchi uchun Yo'riqnoma</span>
+                        </div>
+                        
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Hurmatli o'qituvchi! Ushbu bosqichda sinfni detektivlik atmosferasiga kiritish va kiberxavfsizlikka oid dastlabki tushunchalarini sinab ko'rish uchun quyidagi savollar yordamida kichik bahs tashkil qiling.
+                        </p>
+                        
+                        <ul class="space-y-3.5 text-slate-300 text-xs font-rajdhani text-[14px]">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded bg-cyber-neonGreenDim border border-cyber-neonGreen/30 text-cyber-neonGreen flex items-center justify-center text-xs shrink-0 font-bold">1</span>
+                                <span>Har bir savol chiqganda o'quvchilar qo'llarini ko'tarib, o'z fikrlarini aytishsin.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded bg-cyber-neonGreenDim border border-cyber-neonGreen/30 text-cyber-neonGreen flex items-center justify-center text-xs shrink-0 font-bold">2</span>
+                                <span>Jasur yoki kutilmagan javoblar bergan o'quvchilarni <strong>"Kiber Detektiv"</strong> unvoni bilan maqtang.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded bg-cyber-neonGreenDim border border-cyber-neonGreen/30 text-cyber-neonGreen flex items-center justify-center text-xs shrink-0 font-bold">3</span>
+                                <span>Tugmani bosganda chiroyli glitch effekti bilan yangi savol hosil bo'ladi.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-cyber-neonGreen shadow-neon-green"></div>
+                        <span class="text-xs text-slate-500 font-mono">ENCRYPTED PROTOCOL // ACTIVE_SESSION_ICEBREAK</span>
+                    </div>
+                </div>
+
+                <!-- Random Question Card (Right - Interactive 3D Card) -->
+                <div class="lg:col-span-7 flex flex-col justify-between items-center bg-[#090d1f]/85 border border-slate-800 rounded-xl p-8 min-h-[400px] relative">
+                    <div class="absolute top-2 left-2 text-[10px] font-mono text-slate-600">CARD_ID: <span id="card-id-display">#CYB-001</span></div>
+                    <div class="absolute top-2 right-2 text-[10px] font-mono text-cyber-neonCyan">SECURITY_CHECK: PASS</div>
+
+                    <!-- Hologram decorative bars -->
+                    <div class="w-full flex justify-between px-10 mb-4 opacity-50">
+                        <span class="w-10 h-1 bg-cyber-neonGreen rounded"></span>
+                        <span class="w-32 h-1 bg-slate-800 rounded"></span>
+                        <span class="w-10 h-1 bg-cyber-neonCyan rounded"></span>
+                    </div>
+
+                    <!-- 3D Card Shell -->
+                    <div id="icebreaker-card" class="flip-card w-full max-w-md h-56 perspective group cursor-pointer my-auto">
+                        <div class="flip-card-inner relative w-full h-full text-center rounded-xl border border-cyber-neonGreen/20 shadow-neon-green-inset bg-[#0e162d]/50 p-6 flex flex-col items-center justify-center">
+                            
+                            <!-- Static Hacker scanner lines -->
+                            <div class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,255,204,0.03)_50%,transparent_50%)] bg-[size:100%_4px] pointer-events-none rounded-xl"></div>
+                            
+                            <!-- Card Content Area -->
+                            <div class="z-10 relative">
+                                <div class="text-cyber-neonGreen text-3xl mb-3"><i class="fa-solid fa-user-secret"></i></div>
+                                <span class="text-slate-400 font-mono text-xs uppercase tracking-widest block mb-2">Detektiv Savoli:</span>
+                                <h3 id="question-text" class="font-rajdhani text-xl sm:text-2xl text-slate-100 font-bold leading-snug neon-text-green min-h-[80px] flex items-center justify-center">
+                                    Kuniga necha soat internetda o'tirasiz va eng ko'p qaysi ilovadan foydalanasiz?
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Trigger Button -->
+                    <div class="w-full text-center mt-6">
+                        <button onclick="generateQuestion()" class="px-6 py-3 font-orbitron font-semibold text-sm text-cyber-dark bg-cyber-neonGreen rounded hover:bg-cyber-neonCyan hover:shadow-neon-cyan transition duration-300 active:scale-95 select-none uppercase">
+                            <i class="fa-solid fa-arrows-rotate mr-2 animate-spin" style="animation-duration: 4s;"></i> Savol almashtirish
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow Indicator -->
+            <div class="flex justify-center mt-12">
+                <button onclick="scrollToId('step2')" class="w-10 h-10 rounded-full border border-cyber-neonGreen/20 hover:border-cyber-neonGreen hover:text-cyber-neonGreen flex items-center justify-center transition cursor-pointer text-slate-500">
+                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: 2-BOSQICH: QIZIQTIRISH (Hakerlar va Sehrgarlar) -->
+    <section id="step2" class="min-h-screen py-24 px-4 flex flex-col justify-center items-center bg-[#070b15]/75 border-t border-slate-900/60">
+        <div class="max-w-6xl w-full mx-auto">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-mono text-cyber-neonCyan text-sm font-bold tracking-wider block uppercase">// BOSQICH: 02 // 20 DAQIQA</span>
+                    <h2 class="font-orbitron text-3xl sm:text-4xl text-slate-100 font-bold uppercase mt-1">
+                        <i class="fa-solid fa-hat-wizard text-cyber-neonCyan mr-2 shadow-neon-cyan animate-pulse"></i> Step 2: Qiziq Voqealar va Keyslar
+                    </h2>
+                </div>
+                <div class="font-rajdhani text-slate-400 bg-slate-900 border border-slate-800 rounded px-4 py-2 text-right">
+                    <span class="block text-xs uppercase text-slate-500 font-bold">Dars Maqsadi:</span>
+                    <span class="text-sm font-semibold text-cyber-neonGreen">Hayotiy keyslar orqali xavfni tushunish</span>
+                </div>
+            </div>
+
+            <!-- Interative Cyber Tabs -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Tab Selector Buttons (Left - 4 columns) -->
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <span class="font-orbitron text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1">// Tanlang:</span>
+                    
+                    <!-- Tab Button 1 -->
+                    <button onclick="selectCase(1)" id="case-btn-1" class="w-full text-left p-4 rounded-lg border border-cyber-neonCyan/40 bg-gradient-to-r from-[#0d162f] to-[#080d1e] shadow-neon-cyan text-slate-100 transition duration-300 relative overflow-hidden group">
+                        <div class="absolute left-0 top-0 h-full w-1 bg-cyber-neonCyan"></div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded bg-cyber-neonCyan/15 border border-cyber-neonCyan/40 text-cyber-neonCyan flex items-center justify-center font-bold text-sm shrink-0">1</span>
+                            <div>
+                                <span class="block font-orbitron text-[10px] text-cyber-neonCyan uppercase font-semibold">1-KODLI KEYS</span>
+                                <h3 class="font-rajdhani text-lg font-bold leading-tight">Uydagi qulflar va Internet</h3>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <!-- Tab Button 2 -->
+                    <button onclick="selectCase(2)" id="case-btn-2" class="w-full text-left p-4 rounded-lg border border-slate-800/80 bg-slate-900 hover:border-cyber-neonPink/40 transition duration-300 relative overflow-hidden group">
+                        <div class="absolute left-0 top-0 h-full w-1 bg-transparent group-hover:bg-cyber-neonPink/40 transition"></div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded bg-slate-800 border border-slate-700 text-slate-400 group-hover:text-cyber-neonPink flex items-center justify-center font-bold text-sm shrink-0 transition">2</span>
+                            <div>
+                                <span class="block font-orbitron text-[10px] text-slate-500 uppercase font-semibold">2-KODLI KEYS</span>
+                                <h3 class="font-rajdhani text-lg font-bold leading-tight text-slate-300 group-hover:text-white transition">O'yin kompaniyasining o'g'irlanishi</h3>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Cyber Decor -->
+                    <div class="mt-4 p-4 rounded border border-slate-800 bg-[#060a16] hidden lg:block text-slate-500 font-mono text-[11px] leading-relaxed">
+                        <span class="text-cyber-neonGreen font-semibold block mb-1">SYSTEM_INFO:</span>
+                        Ushbu keyslar bolalarga kompyuter xavfsizligini oddiy mantiq orqali tushunishni o'rgatadi. Misollardan foydalanib o'quvchilarga tushuntirib bering.
+                    </div>
+                </div>
+
+                <!-- Tab content container (Right - 8 columns) -->
+                <div class="lg:col-span-8 bg-[#090d1f]/85 border border-slate-800 rounded-xl p-6 md:p-8 flex flex-col justify-between min-h-[460px] relative scan-line">
+                    
+                    <!-- Case Content 1 -->
+                    <div id="case-content-1" class="transition-all duration-300 opacity-100 flex flex-col justify-between h-full">
+                        <div>
+                            <!-- Header badge -->
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-6">
+                                <span class="font-orbitron text-xs text-cyber-neonCyan font-bold uppercase"><i class="fa-solid fa-lock mr-1"></i> Keys: Jismoniy vs Raqamli Qulf</span>
+                                <span class="font-mono text-[10px] text-slate-500">ID: SEC-LOCK-V1</span>
+                            </div>
+
+                            <h3 class="font-orbitron text-2xl text-slate-100 font-bold mb-4">
+                                Uydagi qulflar va Internet misoli
+                            </h3>
+
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Tasavvur qiling, sizning uyingiz bor. Uyni begonalardan himoya qilish uchun eshigiga mustahkam qulf o'rnatasiz va kalitini faqat o'zingizda saqlaysiz. Eshik qulfi qanchalik eskirgan va yomon bo'lsa, o'g'ri uni shunchalik oson ocha oladi.
+                            </p>
+
+                            <!-- Interactive graphic placeholder simulator -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex flex-col md:flex-row items-center justify-around gap-6 mb-6">
+                                <!-- Lock status column -->
+                                <div class="text-center">
+                                    <div id="case-lock-icon" class="w-16 h-16 rounded-full border border-cyber-neonCyan/30 flex items-center justify-center text-cyber-neonCyan text-3xl mx-auto shadow-neon-cyan animate-pulse-slow">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </div>
+                                    <span id="case-lock-status" class="block font-mono text-[10px] text-cyber-neonCyan uppercase tracking-widest mt-2 font-bold">QULFLANGAN</span>
+                                </div>
+
+                                <!-- Custom Simulator controls -->
+                                <div class="text-center md:text-left">
+                                    <h4 class="font-rajdhani text-sm font-semibold text-slate-300 uppercase mb-2">Simulyator: Qulfni tekshirish</h4>
+                                    
+                                    <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                                        <button onclick="testLock('weak')" class="px-3 py-1.5 rounded text-xs font-mono bg-rose-950 border border-rose-800 text-rose-300 hover:bg-rose-900 transition">Bo'sh Parol (Kalit)</button>
+                                        <button onclick="testLock('strong')" class="px-3 py-1.5 rounded text-xs font-mono bg-emerald-950 border border-emerald-800 text-emerald-300 hover:bg-emerald-900 transition">Murakkab Parol (Kalit)</button>
+                                    </div>
+                                    
+                                    <p id="lock-feedback" class="text-xs text-slate-400 font-rajdhani mt-2 min-h-[16px]">
+                                        Eshikni qulflash va himoyalash rejimini tanlang...
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#0e162d]/50 p-4 border-l-4 border-cyber-neonCyan rounded">
+                                <span class="font-orbitron text-xs text-cyber-neonCyan font-bold uppercase block mb-1">Mantiqiy Xulosa:</span>
+                                <p class="text-xs text-slate-300 leading-normal">
+                                    Internetdagi parollaringiz ham xuddi eshik qulflariga o'xshaydi. Agar siz o'z parolingizni <strong>"123456"</strong> yoki ismingiz deb qo'ysangiz, hakerlar bu qulfni soniyalar ichida ochib, barcha ma'lumotlaringizni o'g'irlab ketishadi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case Content 2 (Hidden by default) -->
+                    <div id="case-content-2" class="transition-all duration-300 opacity-0 hidden flex flex-col justify-between h-full">
+                        <div>
+                            <!-- Header badge -->
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-6">
+                                <span class="font-orbitron text-xs text-cyber-neonPink font-bold uppercase"><i class="fa-solid fa-circle-exclamation mr-1"></i> Keys: Telegram Fishing va Aldov</span>
+                                <span class="font-mono text-[10px] text-slate-500">ID: SEC-PHISH-V2</span>
+                            </div>
+
+                            <h3 class="font-orbitron text-2xl text-slate-100 font-bold mb-4">
+                                O'yin kompaniyasining o'g'irlanishi
+                            </h3>
+
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                O'spirin bolalar o'rtasida eng mashhur o'yin kompaniyalarining birida ishlovchi dasturchi Telegramda bir shubhali do'stidan xabar oladi. Unda o'yinlar uchun tekin premium kiyimlar va sovg'alar va'da qiluvchi fayl yoki havola (link) bor edi.
+                            </p>
+
+                            <!-- Interactive dialogue terminal -->
+                            <div class="bg-[#05070f] border border-slate-800 rounded-xl p-4 font-mono text-[12px] mb-6 relative">
+                                <div class="absolute right-2 top-2 w-2 h-2 rounded-full bg-cyber-neonPink shadow-neon-pink animate-pulse"></div>
+                                <div class="space-y-3.5 max-h-[160px] overflow-y-auto pr-1">
+                                    <div class="text-slate-500">--- TELEGRAM SUHBATI TIZIMI ---</div>
+                                    <div class="flex gap-2">
+                                        <span class="text-cyber-neonPink font-bold shrink-0">[HAKER]:</span>
+                                        <span class="text-slate-300">"Salom! Biz yangi kiber-o'yin yaratdik. Mana bu havola orqali o'tib dasturni yuklab olgin va o'ynab ko'r, ichida barcha kiyimlar tekin!"</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <span class="text-cyber-neonCyan font-bold shrink-0">[Dasturchi]:</span>
+                                        <span class="text-slate-300">"Ooo, ajoyib! Hozir yuklab olib sinab ko'raman."</span>
+                                    </div>
+                                    <div class="text-amber-500 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> TIZIM OGOHLANTIRISH: Dasturchi shubhali faylni yukladi va ishga tushirdi!</div>
+                                    <div class="text-rose-500 flex items-center gap-1 font-bold"><i class="fa-solid fa-skull"></i> TIZIM XABARI: Haker barcha o'yin kodlarini va parollarni qo'lga kiritdi! KOMPANIYA ZARAR KO'RDI!</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#2d0e19]/50 p-4 border-l-4 border-cyber-neonPink rounded">
+                                <span class="font-orbitron text-xs text-cyber-neonPink font-bold uppercase block mb-1">Mantiqiy Xulosa:</span>
+                                <p class="text-xs text-slate-300 leading-normal">
+                                    Hech qachon internetda notanish odamlardan kelgan <strong>fayllar, modlar yoki havolalarni</strong> yuklamang. Fishing - bu odamlarni aldab parollarini yoki ma'lumotlarini o'g'irlash usuli bo'lib, eng xavfli hujum hisoblanadi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Nav -->
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">KEYS HOLATI: FAOL</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-400">Keyslar:</span>
+                            <span id="case-counter" class="text-cyber-neonGreen font-semibold">1 / 2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow Indicator -->
+            <div class="flex justify-center mt-12">
+                <button onclick="scrollToId('step3')" class="w-10 h-10 rounded-full border border-cyber-neonGreen/20 hover:border-cyber-neonGreen hover:text-cyber-neonGreen flex items-center justify-center transition cursor-pointer text-slate-500">
+                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: 3-BOSQICH: INTERAKTIV O'YIN (Haker vs Himoyachi) -->
+    <section id="step3" class="min-h-screen py-24 px-4 flex flex-col justify-center items-center bg-[#05070f] border-t border-slate-900/60 relative">
+        <!-- SVG canvas to draw neon laser connecting lines between matches -->
+        <svg id="svg-canvas" class="absolute inset-0 w-full h-full pointer-events-none -z-5"></svg>
+
+        <div class="max-w-6xl w-full mx-auto relative z-10">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-mono text-cyber-neonPink text-sm font-bold tracking-wider block uppercase">// BOSQICH: 03 // 20 DAQIQA</span>
+                    <h2 class="font-orbitron text-3xl sm:text-4xl text-slate-100 font-bold uppercase mt-1">
+                        <i class="fa-solid fa-gamepad text-cyber-neonPink mr-2 shadow-neon-pink animate-pulse"></i> Step 3: "Haker vs Himoyachi" O'yini
+                    </h2>
+                </div>
+                <!-- Score Indicator -->
+                <div class="font-orbitron bg-slate-900 border border-slate-800 rounded px-6 py-2 flex items-center gap-4 text-right">
+                    <div>
+                        <span class="block text-[10px] uppercase text-slate-500 font-bold">KIBER OCHKO:</span>
+                        <span id="score-display" class="text-xl font-extrabold text-cyber-neonGreen font-mono">0 / 400</span>
+                    </div>
+                    <div class="h-8 w-px bg-slate-800"></div>
+                    <div id="game-status-label" class="text-xs text-cyber-neonYellow uppercase font-semibold">Tugallanmagan</div>
+                </div>
+            </div>
+
+            <!-- Game Instructions Block -->
+            <div class="mb-8 p-4 rounded-xl bg-slate-900/65 border border-slate-800 backdrop-blur text-sm text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded bg-cyber-neonPink/15 border border-cyber-neonPink text-cyber-neonPink flex items-center justify-center shrink-0 text-md"><i class="fa-solid fa-gamepad"></i></span>
+                    <p class="font-rajdhani text-lg font-semibold">
+                        <strong>Qanday o'ynash kerak:</strong> Chap ustundan haker hujumini tanlang, so'ng o'ng ustundan unga mos to'g'ri himoya chorasini bosing!
+                    </p>
+                </div>
+                <button onclick="resetGame()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-mono uppercase tracking-widest text-slate-200 border border-slate-700/60 transition rounded">O'yinni yangilash</button>
+            </div>
+
+            <!-- Double Column Combat Arena Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 relative mt-10">
+                
+                <!-- Hacker column (Left) -->
+                <div class="flex flex-col gap-6 relative" id="hacker-column">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-orbitron text-xs text-cyber-neonPink font-bold uppercase tracking-widest"><i class="fa-solid fa-skull-crossbones mr-1"></i> Hakerlar jamoasi (Hujumlar)</span>
+                        <span class="h-px bg-cyber-neonPink/30 flex-grow mx-4"></span>
+                    </div>
+
+                    <!-- Hacker card 1 -->
+                    <div id="hacker-card-1" onclick="selectCard('hacker', 1)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonPink/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonPink/10 text-4xl group-hover:text-cyber-neonPink/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-key"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonPink/30 text-cyber-neonPink bg-cyber-neonPink/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">A</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">Parol taxmin qilish</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    Oson parollarni maxsus robot-dasturlar yordamida tezkor taxmin qilib buzish (Brute Force).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hacker card 2 -->
+                    <div id="hacker-card-2" onclick="selectCard('hacker', 2)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonPink/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonPink/10 text-4xl group-hover:text-cyber-neonPink/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonPink/30 text-cyber-neonPink bg-cyber-neonPink/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">B</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">Fishing Xati (Telegram/SMS)</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    "Tekin sovg'a yoki kiyim yutdingiz" deb soxta link jo'natib, parollaringizni kiritishni so'rash.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hacker card 3 -->
+                    <div id="hacker-card-3" onclick="selectCard('hacker', 3)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonPink/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonPink/10 text-4xl group-hover:text-cyber-neonPink/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-wifi"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonPink/30 text-cyber-neonPink bg-cyber-neonPink/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">C</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">Ochiq Jamoat Wi-Fi tarmog'i</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    Kafelardagi parolsiz ochiq tarmoqlarni yaratib, unga ulanuvchilarning barcha ma'lumotlarini kuzatish.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hacker card 4 -->
+                    <div id="hacker-card-4" onclick="selectCard('hacker', 4)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonPink/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonPink/10 text-4xl group-hover:text-cyber-neonPink/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonPink/30 text-cyber-neonPink bg-cyber-neonPink/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">D</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">Shubhali mod yoki o'yin fayllari</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    Telegramdagi tekin o'yin generatorlariga virus yoki josus-dastur yashirib tarqatish.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Defender column (Right) -->
+                <div class="flex flex-col gap-6 relative" id="defender-column">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-orbitron text-xs text-cyber-neonGreen font-bold uppercase tracking-widest"><i class="fa-solid fa-shield-halved mr-1"></i> Himoyachilar jamoasi (Himoya)</span>
+                        <span class="h-px bg-cyber-neonGreen/30 flex-grow mx-4"></span>
+                    </div>
+
+                    <!-- Defender card 1 (Matches A/1) -->
+                    <div id="defender-card-1" onclick="selectCard('defender', 1)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonGreen/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonGreen/10 text-4xl group-hover:text-cyber-neonGreen/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonGreen/30 text-cyber-neonGreen bg-cyber-neonGreen/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">1</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">Murakkab parol va 2FA</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    Katta/kichik harflar va belgilar ishlatish hamda SMS/ilova kodlari orqali 2 bosqichli tasdiqni yoqish.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Defender card 2 (Matches B/2) -->
+                    <div id="defender-card-2" onclick="selectCard('defender', 2)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonGreen/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonGreen/10 text-4xl group-hover:text-cyber-neonGreen/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-user-check"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonGreen/30 text-cyber-neonGreen bg-cyber-neonGreen/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">2</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">Havolalarni diqqat bilan tekshirish</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    Hech qanday notanish havolalarni ochmaslik va shaxsiy ma'lumotlarni hech kimga bermaslik.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Defender card 3 (Matches C/3) -->
+                    <div id="defender-card-3" onclick="selectCard('defender', 3)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonGreen/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonGreen/10 text-4xl group-hover:text-cyber-neonGreen/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-network-wired"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonGreen/30 text-cyber-neonGreen bg-cyber-neonGreen/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">3</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">VPN ishlatish va kirmaslik</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    Konditsionirlangan xavfsiz kanallarni (VPN) faollashtirish va jamoat Wi-Fi tarmog'ida banklarga kirmaslik.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Defender card 4 (Matches D/4) -->
+                    <div id="defender-card-4" onclick="selectCard('defender', 4)" class="game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonGreen/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-2 text-cyber-neonGreen/10 text-4xl group-hover:text-cyber-neonGreen/25 transition shrink-0 pointer-events-none"><i class="fa-solid fa-viruses"></i></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded border border-cyber-neonGreen/30 text-cyber-neonGreen bg-cyber-neonGreen/10 flex items-center justify-center font-mono font-bold text-sm shrink-0">4</span>
+                            <div>
+                                <h3 class="font-orbitron text-sm font-semibold text-slate-100 uppercase tracking-wide">Rasmiy do'konlar va Antivirus</h3>
+                                <p class="text-xs text-slate-400 font-rajdhani mt-1 font-semibold leading-relaxed">
+                                    Faqatgina Play Store, App Store kabi rasmiy do'konlardan foydalanish hamda antivirusni yangilab turish.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Dynamic feed panel for current action evaluation feedback -->
+            <div id="feed-panel" class="mt-12 p-6 rounded-xl border border-slate-800 bg-[#0e162d]/50 text-slate-300 font-rajdhani text-center min-h-[72px] flex items-center justify-center">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyber-neonYellow blink-dot shadow-neon-cyan"></span>
+                    <span class="text-sm md:text-base font-semibold text-slate-400 uppercase tracking-widest font-mono">TIZIM TAYYOR // ILTIMOS JANGCHI JUFTLARNI TANLANG</span>
+                </div>
+            </div>
+
+            <!-- Arrow Indicator -->
+            <div class="flex justify-center mt-12">
+                <button onclick="scrollToId('homework')" class="w-10 h-10 rounded-full border border-cyber-neonGreen/20 hover:border-cyber-neonGreen hover:text-cyber-neonGreen flex items-center justify-center transition cursor-pointer text-slate-500">
+                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: FOOTER (Yakunlash va Uy vazifasi) -->
+    <footer id="homework" class="py-24 px-4 border-t border-slate-900 bg-[#04060b] relative scan-line">
+        <div class="max-w-4xl mx-auto text-center z-10 relative">
+            
+            <!-- Homework Block (Sirli Uy Vazifasi) -->
+            <div class="bg-gradient-to-br from-[#0c142c] via-[#070b18] to-slate-950 border border-cyber-neonGreen/20 rounded-xl p-8 md:p-12 mb-12 shadow-neon-green-inset relative overflow-hidden" style="box-shadow: 0 0 25px rgba(0,255,204,0.04);">
+                <!-- Absolute corner neon bracket decorations -->
+                <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-cyber-neonGreen rounded-tl"></div>
+                <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-cyber-neonGreen rounded-tr"></div>
+                <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-cyber-neonGreen rounded-bl"></div>
+                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-cyber-neonGreen rounded-br"></div>
+
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-cyber-neonGreenDim border border-cyber-neonGreen/30 text-cyber-neonGreen rounded-full text-xs font-mono uppercase tracking-widest mb-6">
+                    <i class="fa-solid fa-mask text-xs"></i> MAXFIY DETEKTIV TOPSHIRIG'I
+                </div>
+
+                <h3 class="font-orbitron text-2xl sm:text-3xl text-slate-100 font-bold mb-4 uppercase">
+                    Uydagilarning parolini tekshirish
+                </h3>
+
+                <!-- Sub -->
+                <p class="font-rajdhani text-lg text-cyber-neonGreen font-semibold mb-6">
+                    (Parolni so'ramagan holda maxfiy tekshirish missiyasi)
+                </p>
+
+                <p class="text-slate-300 text-sm leading-relaxed max-w-2xl mx-auto mb-8">
+                    O'quvchilar uyga borganda ota-onalari yoki aka-ukalariga parollarni to'g'ri o'rnatish haqida maslahat berishlari uchun quyidagi savollarni so'raydilar. <strong>DIQQAT:</strong> Parolning o'zini so'rash taqiqlanadi!
+                </p>
+
+                <!-- Check points inside homework -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-3xl mx-auto">
+                    <div class="bg-slate-900/60 p-4 border border-slate-800 rounded-lg">
+                        <div class="text-cyber-neonYellow text-lg mb-2"><i class="fa-solid fa-1"></i></div>
+                        <h4 class="font-orbitron text-xs text-slate-200 font-semibold mb-1 uppercase">Oson kombinatsiyalar</h4>
+                        <p class="text-slate-400 font-rajdhani text-[13px] leading-snug">Ular parollarida tug'ilgan yil, ism yoki "123456" kabi oson elementlar qo'llashmaganiga ishonch hosil qilish.</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 border border-slate-800 rounded-lg">
+                        <div class="text-cyber-neonCyan text-lg mb-2"><i class="fa-solid fa-2"></i></div>
+                        <h4 class="font-orbitron text-xs text-slate-200 font-semibold mb-1 uppercase">Maxsus belgilar</h4>
+                        <p class="text-slate-400 font-rajdhani text-[13px] leading-snug">Parolda katta-kichik harflar va maxsus simvollar (masalan: @, $, %, !, #) ishlatilganini bilish.</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 border border-slate-800 rounded-lg">
+                        <div class="text-cyber-neonGreen text-lg mb-2"><i class="fa-solid fa-3"></i></div>
+                        <h4 class="font-orbitron text-xs text-slate-200 font-semibold mb-1 uppercase">SMS/2FA tasdig'i</h4>
+                        <p class="text-slate-400 font-rajdhani text-[13px] leading-snug">Eng muhim ijtimoiy tarmoq akkauntlarida ikki bosqichli parolni yoqish bo'yicha yordam berish.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion trigger grand button -->
+            <button onclick="finishLesson()" class="relative group px-10 py-5 font-orbitron font-bold text-cyber-dark bg-cyber-neonGreen rounded-lg shadow-neon-green hover:bg-cyber-neonCyan hover:shadow-neon-cyan transition duration-300 active:scale-95 text-base uppercase">
+                <i class="fa-solid fa-flag-checkered mr-2 animate-bounce"></i> Darsni Yakunlash
+            </button>
+
+            <!-- Copyright and logs -->
+            <div class="mt-20 pt-8 border-t border-slate-900 text-slate-600 font-mono text-[11px] flex flex-col md:flex-row justify-between items-center gap-4">
+                <span>© 2026 CYBER DETECTIVE ACADEMY. ALL PROTOCOLS DEPLOYED.</span>
+                <span class="text-cyber-neonGreen/45">STATUS // TERMINAL_ACTIVE // ENCRYPTED_OUTPUT</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MISSION COMPLETED (OVERLAY MODAL) -->
+    <div id="mission-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-cyber-dark/90 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-500 p-4">
+        <!-- Main dialog board -->
+        <div class="bg-gradient-to-br from-[#0c142c] to-slate-950 border-2 border-cyber-neonGreen rounded-2xl max-w-2xl w-full p-8 md:p-10 relative overflow-hidden shadow-neon-green" style="box-shadow: 0 0 50px rgba(0, 255, 204, 0.25);">
+            <!-- Matrix rain scan lines -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,255,204,0.02)_50%,transparent_50%)] bg-[size:100%_4px] pointer-events-none"></div>
+
+            <div class="absolute -right-32 -bottom-32 w-64 h-64 bg-cyber-neonGreenDim rounded-full blur-3xl opacity-20"></div>
+
+            <!-- Success Check badge -->
+            <div class="w-20 h-20 rounded-full border-2 border-cyber-neonGreen bg-cyber-neonGreenDim text-cyber-neonGreen flex items-center justify-center text-4xl mx-auto shadow-neon-green mb-6 animate-float">
+                <i class="fa-solid fa-award"></i>
+            </div>
+
+            <!-- Congratulatory title -->
+            <h2 class="font-orbitron text-center text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-cyber-neonGreen to-cyber-neonCyan font-bold uppercase tracking-wide mb-2 neon-text-green">
+                MISSIYA BAJARILDI!
+            </h2>
+            
+            <p class="font-rajdhani text-center text-lg text-slate-300 mb-8 font-semibold uppercase tracking-widest">
+                Kiber Detektivlar Kengashi Sizni Tabriklaydi!
+            </p>
+
+            <!-- Mission Stat boxes -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                <div class="bg-slate-900 border border-slate-800 rounded p-3 text-center">
+                    <span class="block text-[10px] text-slate-500 uppercase font-mono">DARS:</span>
+                    <span class="font-orbitron font-bold text-sm text-slate-200">1-dars</span>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded p-3 text-center">
+                    <span class="block text-[10px] text-slate-500 uppercase font-mono">OCHKO:</span>
+                    <span id="modal-score" class="font-orbitron font-bold text-sm text-cyber-neonGreen">400</span>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded p-3 text-center">
+                    <span class="block text-[10px] text-slate-500 uppercase font-mono">KEYS:</span>
+                    <span class="font-orbitron font-bold text-sm text-cyber-neonCyan">2 / 2</span>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded p-3 text-center">
+                    <span class="block text-[10px] text-slate-500 uppercase font-mono">VAQT:</span>
+                    <span id="modal-time" class="font-orbitron font-bold text-sm text-cyber-neonYellow">00:00</span>
+                </div>
+            </div>
+
+            <div class="bg-[#0e162d]/70 border border-cyber-neonGreen/10 p-5 rounded-lg mb-8 text-center text-sm text-slate-300">
+                <span class="font-orbitron text-xs text-cyber-neonGreen block mb-2 uppercase font-semibold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Detektiv Kod-Faqri</span>
+                <p class="font-rajdhani leading-relaxed text-[15px]">
+                    O'quvchilar kiberxavfsizlik olamidagi ilk ssenariyni muvaffaqiyatli yakunladilar. Ularga uy vazifasini mustaqil bajarib, 2-darsga yangi ma'lumotlar bilan kelishlarini eslatib o'ting!
+                </p>
+            </div>
+
+            <!-- Action button inside modal -->
+            <div class="text-center">
+                <button onclick="closeMission()" class="px-8 py-3.5 font-orbitron font-semibold text-sm text-cyber-dark bg-cyber-neonGreen hover:bg-cyber-neonCyan transition duration-300 rounded shadow-neon-green uppercase tracking-wide">
+                    Tizimni yopish <i class="fa-solid fa-xmark ml-1.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN JAVASCRIPT LOGIC -->
+    <script>
+        // ----------------------------------------------------
+        // Web Audio API Sci-Fi Synthesizer (Dynamic Audio engine)
+        // ----------------------------------------------------
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            toggleMute() {
+                this.muted = !this.muted;
+                const icon = document.getElementById('sound-icon');
+                const btn = document.getElementById('btn-sound');
+                
+                if (this.muted) {
+                    icon.className = 'fa-solid fa-volume-xmark';
+                    btn.classList.add('border-rose-500/30', 'text-rose-500');
+                    btn.classList.remove('border-cyber-neonGreen/30', 'text-cyber-neonGreen');
+                } else {
+                    icon.className = 'fa-solid fa-volume-high';
+                    btn.classList.remove('border-rose-500/30', 'text-rose-500');
+                    btn.classList.add('border-cyber-neonGreen/30', 'text-cyber-neonGreen');
+                    this.playClick();
+                }
+                return this.muted;
+            }
+
+            playClick() {
+                if (this.muted) return;
+                this.init();
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, this.ctx.currentTime); // A5
+                osc.frequency.exponentialRampToValueAtTime(330, this.ctx.currentTime + 0.08);
+                
+                gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.005, this.ctx.currentTime + 0.08);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.08);
+            }
+
+            playSelect() {
+                if (this.muted) return;
+                this.init();
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, this.ctx.currentTime);
+                osc.frequency.setValueAtTime(600, this.ctx.currentTime + 0.05);
+                osc.frequency.setValueAtTime(1000, this.ctx.currentTime + 0.1);
+                
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.005, this.ctx.currentTime + 0.15);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.15);
+            }
+
+            playSuccess() {
+                if (this.muted) return;
+                this.init();
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, this.ctx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, this.ctx.currentTime + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, this.ctx.currentTime + 0.2); // G5
+                osc.frequency.setValueAtTime(1046.50, this.ctx.currentTime + 0.3); // C6
+                
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.005, this.ctx.currentTime + 0.45);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.45);
+            }
+
+            playError() {
+                if (this.muted) return;
+                this.init();
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(90, this.ctx.currentTime + 0.25);
+                
+                gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.005, this.ctx.currentTime + 0.25);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.25);
+            }
+
+            playLaser() {
+                if (this.muted) return;
+                this.init();
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(1500, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(200, this.ctx.currentTime + 0.35);
+                
+                gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.005, this.ctx.currentTime + 0.35);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.35);
+            }
+
+            playVictory() {
+                if (this.muted) return;
+                this.init();
+                
+                const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                const times = [0, 0.08, 0.16, 0.24, 0.32, 0.40, 0.48];
+                
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + times[idx]);
+                    
+                    gain.gain.setValueAtTime(0.07, this.ctx.currentTime + times[idx]);
+                    gain.gain.exponentialRampToValueAtTime(0.005, this.ctx.currentTime + times[idx] + 0.25);
+                    
+                    osc.start(this.ctx.currentTime + times[idx]);
+                    osc.stop(this.ctx.currentTime + times[idx] + 0.25);
+                });
+            }
+        }
+
+        const sfx = new SoundFX();
+        function toggleMute() {
+            sfx.toggleMute();
+        }
+
+        // ----------------------------------------------------
+        // Class Countdown Timer Logic
+        // ----------------------------------------------------
+        let timerSeconds = 45 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const display = document.getElementById('timer-display');
+            display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            sfx.playClick();
+            const btn = document.getElementById('btn-timer-play');
+            
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                isTimerRunning = false;
+            } else {
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        sfx.playVictory();
+                    }
+                }, 1000);
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                isTimerRunning = true;
+            }
+        }
+
+        function resetTimer() {
+            sfx.playClick();
+            clearInterval(timerInterval);
+            timerSeconds = 45 * 60;
+            isTimerRunning = false;
+            updateTimerDisplay();
+            document.getElementById('btn-timer-play').innerHTML = '<i class="fa-solid fa-play"></i>';
+        }
+
+        // ----------------------------------------------------
+        // Matrix Falling Digital Rain Logic
+        // ----------------------------------------------------
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$§&0123456789';
+        const fontSize = 14;
+        let columns = canvas.width / fontSize;
+        let drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = Math.random() * -100; // staggered offset starts
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 7, 15, 0.075)'; // dark tail
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.font = '600 ' + fontSize + 'px monospace';
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                
+                // Cyan / Green hues depending on coordinates for dynamic visuals
+                if (Math.random() > 0.985) {
+                    ctx.fillStyle = '#fff'; // glow accent
+                } else if (i % 2 === 0) {
+                    ctx.fillStyle = '#00ffcc'; // neon green
+                } else {
+                    ctx.fillStyle = '#00f5ff'; // neon cyan
+                }
+                
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        let matrixInterval = setInterval(drawMatrix, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            columns = canvas.width / fontSize;
+            drops = [];
+            for (let x = 0; x < columns; x++) {
+                drops[x] = Math.random() * -100;
+            }
+        });
+
+        // ----------------------------------------------------
+        // Navigation & Smooth Scroll Trigger Helpers
+        // ----------------------------------------------------
+        function scrollToId(id) {
+            sfx.playClick();
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function startLesson() {
+            sfx.playLaser();
+            if (!isTimerRunning) {
+                toggleTimer(); // Start countdown on beginning
+            }
+            scrollToId('step1');
+        }
+
+        // Scroll progression & Active Section tracker in navigation header
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'step1', 'step2', 'step3', 'homework'];
+            const scrollPos = window.scrollY + 200;
+            
+            // Calculate scroll percentage for top indicator bar
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / totalHeight) * 100;
+            document.getElementById('progress-indicator').style.width = `${progress}%`;
+
+            sections.forEach(sec => {
+                const el = document.getElementById(sec);
+                const navEl = document.getElementById(`nav-${sec === 'homework' ? 'homework' : sec}`);
+                if (el && navEl) {
+                    const top = el.offsetTop;
+                    const height = el.offsetHeight;
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        // Reset all to transparent
+                        sections.forEach(s => {
+                            const n = document.getElementById(`nav-${s === 'homework' ? 'homework' : s}`);
+                            if (n) {
+                                n.classList.remove('border-cyber-neonGreen', 'text-cyber-neonGreen', 'font-bold');
+                                n.classList.add('border-transparent', 'text-slate-400');
+                            }
+                        });
+                        // Activate active
+                        navEl.classList.remove('border-transparent', 'text-slate-400');
+                        navEl.classList.add('border-cyber-neonGreen', 'text-cyber-neonGreen', 'font-bold');
+                    }
+                }
+            });
+        });
+
+        // ----------------------------------------------------
+        // Step 1: Muzni Eritish (Random cyber questions cycler)
+        // ----------------------------------------------------
+        const cyberQuestions = [
+            {
+                id: '#CYB-001',
+                text: "Kuniga necha soat internetda o'tirasiz va eng ko'p qaysi ilovadan foydalanasiz?"
+            },
+            {
+                id: '#CYB-002',
+                text: "Hech akkauntingizni o'g'irlashga urinishganmi yoki shubhali SMS kelganmi?"
+            },
+            {
+                id: '#CYB-003',
+                text: "Agar haker bo'lsangiz, birinchi bo'lib nimani buzgan bo'lardingiz?"
+            }
+        ];
+        
+        let currentQuestionIdx = 0;
+
+        function generateQuestion() {
+            sfx.playSelect();
+            const card = document.getElementById('icebreaker-card');
+            
+            // Glitch Scramble Card Flip effect
+            card.classList.add('flip-card-flipped');
+            
+            setTimeout(() => {
+                // Find different index than current
+                let nextIdx = currentQuestionIdx;
+                while (nextIdx === currentQuestionIdx) {
+                    nextIdx = Math.floor(Math.random() * cyberQuestions.length);
+                }
+                currentQuestionIdx = nextIdx;
+                
+                const questionObj = cyberQuestions[currentQuestionIdx];
+                
+                // Update elements inside front
+                document.getElementById('card-id-display').textContent = questionObj.id;
+                
+                // Dynamic Scramble / Typing text animation
+                scrambleText(document.getElementById('question-text'), questionObj.text);
+
+                card.classList.remove('flip-card-flipped');
+            }, 300);
+        }
+
+        // Glitch Scramble text effect helper
+        function scrambleText(element, finalString) {
+            const characters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_@#';
+            let iterations = 0;
+            const interval = setInterval(() => {
+                element.innerText = finalString
+                    .split("")
+                    .map((char, index) => {
+                        if (char === " ") return " ";
+                        if (index < iterations) {
+                            return finalString[index];
+                        }
+                        return characters.charAt(Math.floor(Math.random() * characters.length));
+                    })
+                    .join("");
+                
+                if (iterations >= finalString.length) {
+                    clearInterval(interval);
+                    element.innerText = finalString;
+                }
+                iterations += 3;
+            }, 25);
+        }
+
+        // ----------------------------------------------------
+        // Step 2: Keyslar (Tabs & lock simulator)
+        // ----------------------------------------------------
+        let activeCase = 1;
+
+        function selectCase(caseNum) {
+            if (activeCase === caseNum) return;
+            sfx.playSelect();
+            
+            const btn1 = document.getElementById('case-btn-1');
+            const btn2 = document.getElementById('case-btn-2');
+            const c1 = document.getElementById('case-content-1');
+            const c2 = document.getElementById('case-content-2');
+            
+            if (caseNum === 1) {
+                // Active Button 1
+                btn1.className = "w-full text-left p-4 rounded-lg border border-cyber-neonCyan/40 bg-gradient-to-r from-[#0d162f] to-[#080d1e] shadow-neon-cyan text-slate-100 transition duration-300 relative overflow-hidden group";
+                btn1.querySelector('span').className = "w-8 h-8 rounded bg-cyber-neonCyan/15 border border-cyber-neonCyan/40 text-cyber-neonCyan flex items-center justify-center font-bold text-sm shrink-0";
+                
+                // Deactivate Button 2
+                btn2.className = "w-full text-left p-4 rounded-lg border border-slate-800/80 bg-slate-900 hover:border-cyber-neonPink/40 transition duration-300 relative overflow-hidden group";
+                btn2.querySelector('span').className = "w-8 h-8 rounded bg-slate-800 border border-slate-700 text-slate-400 group-hover:text-cyber-neonPink flex items-center justify-center font-bold text-sm shrink-0 transition";
+                btn2.querySelector('h3').className = "font-rajdhani text-lg font-bold leading-tight text-slate-300 group-hover:text-white transition";
+                
+                // Show Content 1
+                c2.classList.add('opacity-0', 'hidden');
+                c1.classList.remove('hidden');
+                setTimeout(() => c1.classList.remove('opacity-0'), 50);
+                
+                activeCase = 1;
+                document.getElementById('case-counter').textContent = "1 / 2";
+            } else {
+                // Active Button 2
+                btn2.className = "w-full text-left p-4 rounded-lg border border-cyber-neonPink/40 bg-gradient-to-r from-[#200d17] to-[#120810] shadow-neon-pink text-slate-100 transition duration-300 relative overflow-hidden group";
+                btn2.querySelector('span').className = "w-8 h-8 rounded bg-cyber-neonPink/15 border border-cyber-neonPink/40 text-cyber-neonPink flex items-center justify-center font-bold text-sm shrink-0";
+                btn2.querySelector('h3').className = "font-rajdhani text-lg font-bold leading-tight text-white transition";
+                
+                // Deactivate Button 1
+                btn1.className = "w-full text-left p-4 rounded-lg border border-slate-800/80 bg-slate-900 hover:border-cyber-neonCyan/40 transition duration-300 relative overflow-hidden group";
+                btn1.querySelector('span').className = "w-8 h-8 rounded bg-slate-800 border border-slate-700 text-slate-400 group-hover:text-cyber-neonCyan flex items-center justify-center font-bold text-sm shrink-0 transition";
+                
+                // Show Content 2
+                c1.classList.add('opacity-0', 'hidden');
+                c2.classList.remove('hidden');
+                setTimeout(() => c2.classList.remove('opacity-0'), 50);
+                
+                activeCase = 2;
+                document.getElementById('case-counter').textContent = "2 / 2";
+            }
+        }
+
+        // Smart Lock Simulator logic (Case 1)
+        function testLock(mode) {
+            const icon = document.getElementById('case-lock-icon');
+            const label = document.getElementById('case-lock-status');
+            const feedback = document.getElementById('lock-feedback');
+            
+            if (mode === 'weak') {
+                sfx.playError();
+                icon.className = 'w-16 h-16 rounded-full border border-cyber-neonPink flex items-center justify-center text-cyber-neonPink text-3xl mx-auto shadow-neon-pink';
+                icon.innerHTML = '<i class="fa-solid fa-lock-open animate-bounce"></i>';
+                label.className = 'block font-mono text-[10px] text-cyber-neonPink uppercase tracking-widest mt-2 font-bold';
+                label.textContent = 'BUZIB KIRILDI (Hacked)';
+                feedback.className = 'text-xs text-cyber-neonPink font-rajdhani mt-2 font-bold';
+                feedback.textContent = 'Xatolik! Haker oddiy kalitni / parolni 0.1 soniyada topib uyingizni buzdi!';
+            } else {
+                sfx.playSuccess();
+                icon.className = 'w-16 h-16 rounded-full border border-cyber-neonGreen flex items-center justify-center text-cyber-neonGreen text-3xl mx-auto shadow-neon-green';
+                icon.innerHTML = '<i class="fa-solid fa-lock"></i>';
+                label.className = 'block font-mono text-[10px] text-cyber-neonGreen uppercase tracking-widest mt-2 font-bold';
+                label.textContent = 'HAVFSIZLIK MUKAMMALLASHDI';
+                feedback.className = 'text-xs text-cyber-neonGreen font-rajdhani mt-2 font-bold';
+                feedback.textContent = 'Ajoyib! Murakkab kalit tufayli haker eshikni buza olmadi va chekindi!';
+            }
+        }
+
+        // ----------------------------------------------------
+        // Step 3: Haker vs Himoyachi Game (Matching Battle simulator)
+        // ----------------------------------------------------
+        let selectedHackerId = null;
+        let selectedDefenderId = null;
+        
+        let score = 0;
+        let matchesSolved = 0;
+        const totalMatches = 4;
+        
+        // Match mapping dictionary: key is hacker card, value is correct defender card
+        const correctMatches = {
+            1: 1, // Parol taxmin -> Murakkab parol
+            2: 2, // Fishing -> Havola tekshirish
+            3: 3, // Jamoat Wi-Fi -> VPN ishlatish
+            4: 4  // Shubhali fayllar -> Rasmiy do'konlar / Antivirus
+        };
+
+        const matchingReasons = {
+            1: "Murakkab parollar va Ikki Bosqichli Tasdiqlash (2FA) hakerlarning bot-dasturlariga parolingizni taxmin qilib buzishga imkon bermaydi!",
+            2: "Fishing xatlarida jo'natuvchi adresi va havola ko'rsatkichini diqqat bilan tekshirish sizni aldovlardan va ma'lumot yo'qotishdan asraydi!",
+            3: "VPN ma'lumotlaringizni to'liq shifrlaydi. Hatto ochiq jamoat tarmoqlarida bo'lsangiz ham, xaker uni aslo tahlil qila olmaydi!",
+            4: "Tekin deb tarqatilgan shubhali mod fayllarni yuklamaslik va rasmiy do'kondan yuklash shaxsiy josus-viruslardan to'liq himoya qiladi!"
+        };
+
+        const wrongMatchingHints = {
+            '1-2': "Parol taxmin qilishga qarshi havolani tekshirish unchalik mos kelmaydi. Parolni mustahkam qilish yo'lini o'ylang!",
+            '1-3': "Parolni taxmin qilishni VPN to'xtata olmaydi. Ko'proq hisob qaydnomangiz xavfsizligiga oid chorani qidiring!",
+            '1-4': "Antivirus viruslarni o'ldiradi, lekin bot-dasturlar sizning bo'sh parolingizni buzib kirishiga to'siq bo'lolmaydi!",
+            '2-1': "Fishing xatini ochganingizda, murakkab parol sizni qutqarmasligi mumkin. Aldov havolalariga qarshi nima qilish kerak?",
+            '2-3': "Fishing havola xatlaridan saqlanish uchun faqat VPN yordam bermaydi. Shubhali havolalarni nima qilish kerak edi?",
+            '2-4': "Fishing havolasidan o'tib soxta saytga ma'lumot yozsangiz, antivirus yordam bera olmaydi. Havolani nima qilish kerak?",
+            '3-1': "Ochiq Wi-Fi da ma'lumotlar oqimini himoyalash kerak. Parol o'rnatish tarmoq uzatish xavfsizligini ta'minlamaydi!",
+            '3-2': "Havolani tekshirish yaxshi, lekin jamoat Wi-Fi tarmog'idagi barcha internet trafikni shifrlash uchun nima ishlatiladi?",
+            '3-4': "Ochiq Wi-Fi orqali ma'lumotlar havoga ochiq uzatiladi. Bunga antivirus foyda bermaydi, maxsus kanal kerak!",
+            '4-1': "Shubhali o'yin modlarini yuklaganda josus-virus tushsa, faqatgina murakkab parol o'rnatish sizni virusdan qutqarmaydi!",
+            '4-2': "O'yin yuklanganda uning ichida virus bor-yo'qligini tekshirish uchun havolani tekshirish yetarli emas!",
+            '4-3': "VPN yuklangan fayl ichidagi troyan josus-dasturlarni bloklay olmaydi, bu fayl viruslarini kim tekshiradi?"
+        };
+
+        // Active matched connectors coordinates to redraw them on scroll/resize
+        let activeMatchConnections = [];
+
+        function selectCard(side, id) {
+            sfx.playClick();
+            
+            // Check if card already matched
+            const cardEl = document.getElementById(`${side}-card-${id}`);
+            if (cardEl.classList.contains('matched')) return;
+
+            if (side === 'hacker') {
+                // If clicking already selected, deselect
+                if (selectedHackerId === id) {
+                    cardEl.classList.remove('border-cyber-neonPink', 'shadow-neon-pink');
+                    cardEl.classList.add('border-slate-800/80');
+                    selectedHackerId = null;
+                    return;
+                }
+                
+                // Clear previous selection if any
+                if (selectedHackerId !== null) {
+                    const prevEl = document.getElementById(`hacker-card-${selectedHackerId}`);
+                    prevEl.classList.remove('border-cyber-neonPink', 'shadow-neon-pink');
+                    prevEl.classList.add('border-slate-800/80');
+                }
+                
+                selectedHackerId = id;
+                cardEl.classList.remove('border-slate-800/80');
+                cardEl.classList.add('border-cyber-neonPink', 'shadow-neon-pink');
+            } else {
+                // If clicking already selected, deselect
+                if (selectedDefenderId === id) {
+                    cardEl.classList.remove('border-cyber-neonGreen', 'shadow-neon-green');
+                    cardEl.classList.add('border-slate-800/80');
+                    selectedDefenderId = null;
+                    return;
+                }
+
+                // Clear previous selection if any
+                if (selectedDefenderId !== null) {
+                    const prevEl = document.getElementById(`defender-card-${selectedDefenderId}`);
+                    prevEl.classList.remove('border-cyber-neonGreen', 'shadow-neon-green');
+                    prevEl.classList.add('border-slate-800/80');
+                }
+
+                selectedDefenderId = id;
+                cardEl.classList.remove('border-slate-800/80');
+                cardEl.classList.add('border-cyber-neonGreen', 'shadow-neon-green');
+            }
+
+            // Check if match evaluation is possible
+            if (selectedHackerId !== null && selectedDefenderId !== null) {
+                evaluateMatch(selectedHackerId, selectedDefenderId);
+            }
+        }
+
+        function evaluateMatch(hackerId, defenderId) {
+            const hCard = document.getElementById(`hacker-card-${hackerId}`);
+            const dCard = document.getElementById(`defender-card-${defenderId}`);
+            const feed = document.getElementById('feed-panel');
+
+            if (correctMatches[hackerId] === defenderId) {
+                // Correct Match!
+                sfx.playSuccess();
+                
+                hCard.classList.remove('border-cyber-neonPink', 'shadow-neon-pink');
+                hCard.classList.add('border-cyber-neonGreen', 'shadow-neon-green', 'matched');
+                
+                dCard.classList.remove('border-cyber-neonGreen', 'shadow-neon-green');
+                dCard.classList.add('border-cyber-neonGreen', 'shadow-neon-green', 'matched');
+                
+                // Add points
+                score += 100;
+                matchesSolved++;
+                document.getElementById('score-display').textContent = `${score} / 400`;
+
+                // Update Feed
+                feed.className = 'mt-12 p-6 rounded-xl border border-cyber-neonGreen/45 bg-[#0e2d26]/40 text-cyber-neonGreen font-semibold';
+                feed.innerHTML = `
+                    <div class="flex items-center justify-center gap-2 mb-1">
+                        <i class="fa-solid fa-circle-check text-cyber-neonGreen animate-bounce"></i>
+                        <span class="font-orbitron uppercase text-sm">TO'G'RI JUFTLIK TOPILDI! (+100 Kiber Ochko)</span>
+                    </div>
+                    <p class="text-slate-200 text-xs md:text-sm max-w-3xl mx-auto">${matchingReasons[hackerId]}</p>
+                `;
+
+                // Draw connecting laser SVG line
+                createLaserConnection(hackerId, defenderId, false);
+
+                // Check Game Victory
+                if (matchesSolved === totalMatches) {
+                    setTimeout(() => {
+                        sfx.playVictory();
+                        document.getElementById('game-status-label').className = 'text-xs text-cyber-neonGreen uppercase font-bold blink-dot';
+                        document.getElementById('game-status-label').textContent = 'MUZAFFAKIYAT';
+                        
+                        feed.className = 'mt-12 p-6 rounded-xl border-2 border-cyber-neonGreen bg-gradient-to-r from-[#0c2f25] to-[#051a14] text-cyber-neonGreen font-semibold animate-pulse-slow';
+                        feed.innerHTML = `
+                            <div class="flex flex-col items-center justify-center gap-1">
+                                <span class="font-orbitron text-base uppercase tracking-widest"><i class="fa-solid fa-shield-halved"></i> SIMULYATSIYA TO'LIQ HIMOYA OSTIDA!</span>
+                                <p class="text-slate-100 text-sm font-rajdhani">Barcha hujumlar muvaffaqiyatli bartaraf etildi! Kiber Detektivlar 100% himoya chizig'ini yaratdilar.</p>
+                            </div>
+                        `;
+                    }, 400);
+                }
+            } else {
+                // Wrong Match!
+                sfx.playError();
+
+                hCard.classList.add('animate-bounce', 'border-rose-500', 'shadow-neon-pink');
+                dCard.classList.add('animate-bounce', 'border-rose-500', 'shadow-neon-pink');
+                
+                // Temp laser error line
+                createLaserConnection(hackerId, defenderId, true);
+
+                const wrongKey = `${hackerId}-${defenderId}`;
+                const errorHint = wrongMatchingHints[wrongKey] || "Bu himoya chorasi haker hujumini bartaraf etolmaydi. Boshqa juftlikni sinab ko'ring!";
+
+                feed.className = 'mt-12 p-6 rounded-xl border border-rose-500/40 bg-[#2d0e14]/40 text-rose-400 font-semibold';
+                feed.innerHTML = `
+                    <div class="flex items-center justify-center gap-2 mb-1">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
+                        <span class="font-orbitron uppercase text-sm">HIMOYA O'RNATILMADI (XATO JUFTLIK)</span>
+                    </div>
+                    <p class="text-slate-300 text-xs md:text-sm max-w-3xl mx-auto">${errorHint}</p>
+                `;
+
+                setTimeout(() => {
+                    hCard.classList.remove('animate-bounce', 'border-rose-500', 'shadow-neon-pink');
+                    dCard.classList.remove('animate-bounce', 'border-rose-500', 'shadow-neon-pink');
+                    hCard.classList.add('border-slate-800/80');
+                    dCard.classList.add('border-slate-800/80');
+                    removeLaserConnection(hackerId, defenderId);
+                }, 1200);
+            }
+
+            // Reset selected states
+            selectedHackerId = null;
+            selectedDefenderId = null;
+        }
+
+        // Draw glowing line connecting cards via SVG
+        function createLaserConnection(hackerId, defenderId, isError) {
+            const svg = document.getElementById('svg-canvas');
+            const hCard = document.getElementById(`hacker-card-${hackerId}`);
+            const dCard = document.getElementById(`defender-card-${defenderId}`);
+
+            const hRect = hCard.getBoundingClientRect();
+            const dRect = dCard.getBoundingClientRect();
+            const svgRect = svg.getBoundingClientRect();
+
+            // Right center of hacker card
+            const x1 = hRect.right - svgRect.left;
+            const y1 = hRect.top + hRect.height / 2 - svgRect.top;
+
+            // Left center of defender card
+            const x2 = dRect.left - svgRect.left;
+            const y2 = dRect.top + dRect.height / 2 - svgRect.top;
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x1);
+            line.setAttribute('y1', y1);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('id', `laser-${hackerId}-${defenderId}`);
+
+            if (isError) {
+                line.setAttribute('class', 'laser-line-error');
+            } else {
+                line.setAttribute('class', 'laser-line');
+                // Store active connection coordinates to redraw on resize / scroll
+                activeMatchConnections.push({ hackerId, defenderId });
+            }
+
+            svg.appendChild(line);
+        }
+
+        function removeLaserConnection(hackerId, defenderId) {
+            const line = document.getElementById(`laser-${hackerId}-${defenderId}`);
+            if (line) {
+                line.remove();
+            }
+        }
+
+        // Redraw connector lines when resizing or scrolling
+        function redrawLaserConnections() {
+            const svg = document.getElementById('svg-canvas');
+            if (!svg) return;
+            
+            // Clear existing svg lines
+            svg.innerHTML = '';
+
+            const svgRect = svg.getBoundingClientRect();
+
+            activeMatchConnections.forEach(match => {
+                const hCard = document.getElementById(`hacker-card-${match.hackerId}`);
+                const dCard = document.getElementById(`defender-card-${match.defenderId}`);
+                
+                if (hCard && dCard) {
+                    const hRect = hCard.getBoundingClientRect();
+                    const dRect = dCard.getBoundingClientRect();
+
+                    const x1 = hRect.right - svgRect.left;
+                    const y1 = hRect.top + hRect.height / 2 - svgRect.top;
+
+                    const x2 = dRect.left - svgRect.left;
+                    const y2 = dRect.top + dRect.height / 2 - svgRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', x1);
+                    line.setAttribute('y1', y1);
+                    line.setAttribute('x2', x2);
+                    line.setAttribute('y2', y2);
+                    line.setAttribute('id', `laser-${match.hackerId}-${match.defenderId}`);
+                    line.setAttribute('class', 'laser-line');
+                    
+                    svg.appendChild(line);
+                }
+            });
+        }
+
+        window.addEventListener('resize', redrawLaserConnections);
+        window.addEventListener('scroll', redrawLaserConnections);
+
+        function resetGame() {
+            sfx.playSelect();
+            score = 0;
+            matchesSolved = 0;
+            activeMatchConnections = [];
+            
+            document.getElementById('score-display').textContent = "0 / 400";
+            document.getElementById('game-status-label').className = 'text-xs text-cyber-neonYellow uppercase font-semibold';
+            document.getElementById('game-status-label').textContent = 'Tugallanmagan';
+            
+            const feed = document.getElementById('feed-panel');
+            feed.className = 'mt-12 p-6 rounded-xl border border-slate-800 bg-[#0e162d]/50 text-slate-300 font-rajdhani text-center min-h-[72px] flex items-center justify-center';
+            feed.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyber-neonYellow blink-dot shadow-neon-cyan"></span>
+                    <span class="text-sm md:text-base font-semibold text-slate-400 uppercase tracking-widest font-mono">TIZIM TAYYOR // ILTIMOS JANGCHI JUFTLARNI TANLANG</span>
+                </div>
+            `;
+
+            // Reset card styling
+            const sides = ['hacker', 'defender'];
+            for (let id = 1; id <= 4; id++) {
+                sides.forEach(side => {
+                    const el = document.getElementById(`${side}-card-${id}`);
+                    el.className = 'game-card p-5 rounded-lg border border-slate-800/80 bg-gradient-to-r from-slate-950 to-slate-900 hover:border-cyber-neonGreen/40 transition-all duration-300 cursor-pointer select-none relative overflow-hidden group';
+                    el.classList.remove('matched');
+                });
+            }
+
+            // Clear selected ids
+            selectedHackerId = null;
+            selectedDefenderId = null;
+
+            // Clear svg
+            document.getElementById('svg-canvas').innerHTML = '';
+        }
+
+        // ----------------------------------------------------
+        // Final Completion System (Mission Completed Modal)
+        // ----------------------------------------------------
+        function finishLesson() {
+            sfx.playVictory();
+            
+            // Format current class timer spent
+            const timeSpentSec = (45 * 60) - timerSeconds;
+            const spentMins = Math.floor(timeSpentSec / 60);
+            const spentSecs = timeSpentSec % 60;
+            document.getElementById('modal-time').textContent = `${spentMins.toString().padStart(2, '0')}:${spentSecs.toString().padStart(2, '0')}`;
+            
+            // Set score in modal
+            document.getElementById('modal-score').textContent = score;
+
+            // Activate Modal
+            const modal = document.getElementById('mission-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            
+            // Trigger Confetti Explosion
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#00ffcc', '#00f5ff', '#ff0055', '#ffb700', '#ffffff']
+            });
+
+            // Trigger multiple side explosions
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#00ffcc', '#00f5ff']
+                });
+            }, 250);
+            
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff0055', '#ffb700']
+                });
+            }, 400);
+        }
+
+        function closeMission() {
+            sfx.playClick();
+            const modal = document.getElementById('mission-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+    </script>
+</body>
+</html>
